@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMA 159 Prep Portal | Quiz Session</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo-area">
+            <!-- یہاں پرفیکٹلی آپ کا لوگو لوڈ ہوگا -->
+            <img src="images/paksitan-army-logo.png" alt="PMA Logo" class="logo-img pma-logo-anim">
+            <div class="logo-text">
+                <h2>PMA</h2>
+                <span>Pakistan Military Academy</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li class="dropdown">
+                <a href="#">Subjects <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="quiz.html?subject=english"><i class="fa-solid fa-font"></i> English Test</a></li>
+                    <li><a href="quiz.html?subject=mathematics"><i class="fa-solid fa-calculator"></i> Mathematics Test</a></li>
+                    <li><a href="quiz.html?subject=islamic"><i class="fa-solid fa-mosque"></i> Islamic Test</a></li>
+                    <li><a href="quiz.html?subject=pakstudies"><i class="fa-solid fa-star-and-crescent"></i> Pak Studies Test</a></li>
+                    <li><a href="quiz.html?subject=currentaffairs"><i class="fa-solid fa-earth-americas"></i> Current Affairs Test</a></li>
+                    <li><a href="quiz.html?subject=gk"><i class="fa-solid fa-book-open"></i> General Knowledge Test</a></li>
+                    <li><a href="quiz.html?subject=nonverbal"><i class="fa-solid fa-brain"></i> Non Verbal Test</a></li>
+                    <li><a href="quiz.html?subject=verbal"><i class="fa-solid fa-lightbulb"></i> Verbal Test</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Features</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="nav-btns">
+            <a href="#" class="btn-login">Log In</a>
+            <a href="#" class="btn-signup">Sign Up</a>
+        </div>
+     
+
+<div class="menu-toggle">
+    <i class="fa-solid fa-bars"></i>
+</div>
+
+</nav>
+
+    <div class="quiz-header">
+        <div class="subject-title" id="subject-name">Loading...</div>
+        <div class="quiz-stats">
+            <div class="counter-box"><i class="fa-solid fa-layer-group"></i> <span id="current-question">1/1</span></div>
+            <div class="timer-box"><i class="fa-regular fa-clock"></i> <span id="time-left">30:00</span></div>
+        </div>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <main class="quiz-container">
+        
+        <div class="question-box" id="question-text">
+           Loading Question.....
+        </div>
+
+        <div class="options-list" id="options-container"></div>
+
+        <div class="buttons-container" style="display: flex; gap: 10px; margin-top: 20px;">
+            <button id="home-btn" class="quiz-btn" style="padding: 10px 20px; background-color: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                🏠 Home
+            </button>
+            <button id="prev-btn" class="quiz-btn" style="padding: 10px 20px; background-color: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                ← Previous
+            </button>
+            <button id="next-btn" class="quiz-btn" style="padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                Next →
+            </button>
+        </div>
+
+        <div id="result-box" style="display: none; text-align: center; padding: 20px; margin-top: 20px; border: 2px solid #ccc; border-radius: 10px; background-color: #f8f9fa;">
+            <h2>Quiz Results</h2>
+            <hr>
+            <p style="font-size: 20px;">Total Questions: <span id="total-q">0</span></p>
+            <p style="font-size: 20px; color: green;">Correct Answers: <span id="correct-q">0</span></p>
+            <p style="font-size: 20px; color: red;">Wrong Answers: <span id="wrong-q">0</span></p>
+            <h3 style="font-size: 24px; margin-top: 20px;">Percentage: <span id="percentage-q">0%</span></h3>
+            
+            <div class="result-actions" style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button id="restart-btn" style="padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+                    🔄 Re-start Quiz
+                </button>
+                <button id="review-btn" style="padding: 10px 20px; background-color: #17a2b8; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+                    👁️ Review Answers
+                </button>
+                <button id="result-home-btn" style="padding: 10px 20px; background-color: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+                    🏠 Back to Home
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 7. DETAILED FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col" style="flex: 1.5;">
+                <h4 style="font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 15px;">PMA Prep Portal</h4>
+                <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 15px;">Join PMA & serve the nation with pride. Prepare yourself for a bright and successful future in the Armed Forces.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Subjects</a></li>
+                    <li><a href="#">Features</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 PMA. All Rights Reserved.
+        </div>
+    </footer>
+
+    
+    <script src="data/mathematics.js"></script>
+    <script src="data/english.js"></script>
+    <script src="data/islamic.js"></script>
+    <script src="data/pakstudies.js"></script>
+    <script src="data/currentaffairs.js"></script>
+    <script src="data/gk.js"></script>
+    <script src="data/verbal.js"></script>
+    <script src="data/nonverbal.js"></script>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>

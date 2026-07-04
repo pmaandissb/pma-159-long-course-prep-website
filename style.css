@@ -1,0 +1,526 @@
+
+
+        /* CSS STYLES - آپ اس پورے حصے کو کٹ (Cut) کر کے اپنی 'quiz-style.css' فائل میں رکھ سکتے ہیں */
+        :root {
+            --primary-color: #7b2cbf;
+            --dark-color: #240046;
+            --light-bg: #f4f6f9;
+            --white: #ffffff;
+            --correct-color: #2ecc71;
+            --wrong-color: #e74c3c;
+            --text-color: #333333;
+        }
+        :root {
+        --primary-dark: #072e20; /* کلاسک ملٹری ڈارک گرین */
+        --accent-green: #1b7343; /* چمکدار برانڈ گرین */
+        --text-dark: #1c1e21;
+        --bg-light: #f8faf9; 
+        --white: #ffffff;
+        --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* 1. NAVIGATION BAR */
+    nav {
+        background-color: var(--white);
+        padding: 15px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo-img {
+        height: 45px;
+        width: auto;
+        object-fit: contain;
+    }
+
+    .logo-text h2 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        line-height: 1.1;
+    }
+
+    .logo-text span {
+        font-size: 0.8rem;
+        color: #555;
+        letter-spacing: 0.5px;
+        font-weight: 700;
+    }
+
+    .nav-links {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links .active {
+        color: var(--accent-green);
+    }
+
+    /* Subjects Dropdown Menu */
+    .dropdown {
+        position: relative;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(15px);
+        background: var(--white);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        padding: 10px 0;
+        list-style: none;
+        width: 240px;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .dropdown:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .dropdown-menu li a {
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        color: #444;
+    }
+
+    .dropdown-menu li a:hover {
+        background-color: #f4f7f5;
+        color: var(--accent-green);
+    }
+
+    .nav-btns {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-login {
+        padding: 8px 22px;
+        border: 1px solid var(--primary-dark);
+        border-radius: 6px;
+        color: var(--primary-dark);
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .btn-login:hover {
+        background-color: #f0f4f2;
+    }
+
+    .btn-signup {
+        padding: 8px 22px;
+        background-color: var(--primary-dark);
+        border: 1px solid var(--primary-dark);
+        border-radius: 6px;
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .btn-signup:hover {
+        background-color: var(--accent-green);
+        border-color: var(--accent-green);
+    }
+
+    .menu-toggle{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+    color:var(--primary-dark);
+}
+
+        /* Top Header (Stats Bar) */
+        .quiz-header {
+            background-color: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .subject-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .quiz-stats {
+            display: flex;
+            gap: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .timer-box {
+            color: var(--wrong-color);
+        }
+
+        .counter-box {
+            color: var(--dark-color);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background-color: #e0e0e0;
+        }
+
+        .progress-bar {
+            width: 35%; /* یہ جاوا اسکرپٹ سے ڈائنامک ہوگا، فلحال ڈیزائن کے لیے 35% رکھا ہے */
+            height: 100%;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        /* Main Quiz Container */
+        .quiz-container {
+            flex: 1;
+            max-width: 800px;
+            width: 90%;
+            margin: 40px auto;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* Question Box */
+        .question-box {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: var(--dark-color);
+        }
+
+        /* Options List */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background-color: var(--white);
+            border: 2px solid #e0e0e0;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: var(--primary-color);
+            background-color: #fafdff;
+        }
+
+        /* Correct and Wrong States (یہ کلاسز جاوا اسکرپٹ کلک پر ایڈ کرے گی) */
+        .option.correct {
+            border-color: var(--correct-color);
+            background-color: rgba(46, 204, 113, 0.1);
+            color: var(--correct-color);
+            font-weight: 600;
+        }
+
+        .option.wrong {
+            border-color: var(--wrong-color);
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--wrong-color);
+            font-weight: 600;
+        }
+
+        /* Action Buttons Area */
+        .control-box {
+            display: flex;
+            justify-content: flex-end; /* نیکسٹ بٹن کو سبرائیٹ سائیڈ پر رکھنے کے لیے */
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .btn-next {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-next:hover {
+            background-color: var(--dark-color);
+        }
+
+        footer {
+        background-color: #031a12;
+        color: rgba(255,255,255,0.7);
+        padding: 60px 8% 20px 8%;
+    }
+
+    .footer-grid {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+
+    .footer-col {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .footer-col h4 {
+        color: var(--white);
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    .footer-col ul {
+        list-style: none;
+    }
+
+    .footer-col ul li {
+        margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+        color: rgba(255,255,255,0.7);
+        text-decoration: none;
+        transition: 0.3s;
+        font-size: 0.9rem;
+    }
+
+    .footer-col ul li a:hover {
+        color: var(--white);
+        padding-left: 5px;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .social-links a {
+        width: 35px;
+        height: 35px;
+        background-color: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .social-links a:hover {
+        background-color: var(--accent-green);
+    }
+
+    .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        font-size: 0.85rem;
+    }
+
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .quiz-container { padding: 20px; margin: 20px auto; }
+            .question-box { font-size: 1.1rem; }
+            .option { font-size: 1rem; }
+        }
+
+        /* RESPONSIVE DESIGN */
+    @media (max-width: 1024px) {
+        .card { width: calc(33.33% - 20px); }
+        .feature-card { width: calc(50% - 15px); }
+    }
+
+    @media (max-width: 768px) {
+        .hero h1 { font-size: 2.3rem; }
+        .card { width: 100%; }
+        .feature-card { width: 100%; }
+        .announcement-bar { width: 90%; left: 5%; bottom: 20px; }
+    }
+    .pma-logo-anim {
+    animation: spin3D 6s linear infinite; 
+}
+
+@keyframes spin3D {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+@media (max-width:768px){
+
+    nav{
+        padding:15px 20px;
+        position:relative;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:80px;
+        left:15px;
+        right:15px;
+
+        display:flex;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:0;
+
+        background:rgba(255,255,255,.18);
+        backdrop-filter:blur(18px);
+        -webkit-backdrop-filter:blur(18px);
+
+        border:1px solid rgba(255,255,255,.25);
+        border-radius:16px;
+
+        padding:20px;
+
+        opacity:0;
+        visibility:hidden;
+        transform:translateY(-20px);
+
+        transition:.35s;
+        box-shadow:0 15px 40px rgba(0,0,0,.15);
+    }
+
+    .nav-links.active .nav-links{
+        display: flex;
+        opacity:1;
+        visibility:visible;
+        transform:translateY(0);
+    }
+
+    .nav-links li{
+        width:100%;
+    }
+
+    .nav-links li a{
+        display:block;
+        width:100%;
+        padding:12px 0;
+    }
+
+    .dropdown-menu{
+        position:static;
+        transform:none;
+        width:100%;
+        opacity:1;
+        visibility:visible;
+
+        display:none;
+
+        margin-top:8px;
+        padding-left:15px;
+
+        box-shadow:none;
+        background:rgba(255,255,255,.15);
+        backdrop-filter:blur(8px);
+    }
+
+    .dropdown.active .dropdown-menu{
+        display:block;
+    }
+
+    .nav-btns{
+        width:100%;
+        display:none;
+        flex-direction:column;
+        gap:12px;
+        margin-top:15px;
+    }
+
+    .btn-login,
+    .btn-signup{
+        width:100%;
+        text-align:center;
+    }
+
+    .hero h1{
+        font-size:2.3rem;
+    }
+
+    .card{
+        width:100%;
+    }
+
+    .feature-card{
+        width:100%;
+    }
+
+    .announcement-bar{
+        width:90%;
+        left:5%;
+        bottom:20px;
+    }
+}

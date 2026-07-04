@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Military Academy | Test Preparation Portal</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+    /* ===================================================
+       PREMIUM MILITARY GREEN THEME FOR AMIN ALI'S PORTAL
+       =================================================== */
+    :root {
+        --primary-dark: #072e20; /* کلاسک ملٹری ڈارک گرین */
+        --accent-green: #1b7343; /* چمکدار برانڈ گرین */
+        --text-dark: #1c1e21;
+        --bg-light: #f8faf9; 
+        --white: #ffffff;
+        --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background-color: var(--bg-light);
+        color: var(--text-dark);
+    }
+
+    /* 1. NAVIGATION BAR */
+    nav {
+        background-color: var(--white);
+        padding: 15px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo-img {
+        height: 45px;
+        width: auto;
+        object-fit: contain;
+    }
+
+    .logo-text h2 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+        line-height: 1.1;
+    }
+
+    .logo-text span {
+        font-size: 0.8rem;
+        color: #555;
+        letter-spacing: 0.5px;
+        font-weight: 700;
+    }
+
+    .nav-links {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links .active {
+        color: var(--accent-green);
+    }
+
+    /* Subjects Dropdown Menu */
+    .dropdown {
+        position: relative;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(15px);
+        background: var(--white);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        padding: 10px 0;
+        list-style: none;
+        width: 240px;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .dropdown:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .dropdown-menu li a {
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        color: #444;
+    }
+
+    .dropdown-menu li a:hover {
+        background-color: #f4f7f5;
+        color: var(--accent-green);
+    }
+
+    .nav-btns {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-login {
+        padding: 8px 22px;
+        border: 1px solid var(--primary-dark);
+        border-radius: 6px;
+        color: var(--primary-dark);
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .btn-login:hover {
+        background-color: #f0f4f2;
+    }
+
+    .btn-signup {
+        padding: 8px 22px;
+        background-color: var(--primary-dark);
+        border: 1px solid var(--primary-dark);
+        border-radius: 6px;
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .btn-signup:hover {
+        background-color: var(--accent-green);
+        border-color: var(--accent-green);
+    }
+
+    .menu-toggle{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+    color:var(--primary-dark);
+}
+
+    /* 2. HERO SECTION WITH BACKGROUND IMAGE */
+    .hero {
+        position: relative;
+        padding: 120px 8% 100px 8%;
+        /* linear-gradient(rgba(7, 46, 32, 0.82), rgba(7, 46, 32, 0.75)), */
+        background-image:  
+                          url('images/pma-bg.jpeg.jpeg');
+        background-position: center center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        color: var(--white);
+        min-height: 520px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+        color: #2ed573; 
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        opacity: 0.9;
+        margin-bottom: 40px;
+        font-weight: 300;
+    }
+
+    /* 3. ANNOUNCEMENT BAR (گلابی لائن والی جگہ پر فکسڈ) */
+    .announcement-bar {
+        width: 84%;
+        max-width: 1200px;
+        background: rgba(16, 76, 54, 0.6);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50px;
+        padding: 14px 30px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        position: absolute;
+        bottom: 40px; /* امین بھائی، یہ اب بالکل تصویر کے اندر اوپر آ گئی ہے */
+        left: 8%;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        overflow: hidden;
+    }
+
+    .announcement-bar i {
+        font-size: 1.3rem;
+        color: #2ed573;
+    }
+
+    .marquee-wrapper {
+        overflow: hidden;
+        white-space: nowrap;
+        width: 100%;
+    }
+
+    .marquee-text {
+        display: inline-block;
+        padding-left: 100%;
+        font-weight: 500;
+        font-size: 1rem;
+        color: var(--white);
+        animation: textScroll 25s linear infinite;
+    }
+
+    @keyframes textScroll {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-100%, 0, 0); }
+    }
+
+    /* 4. SUBJECTS CONTAINER SECTION */
+    .subjects-container {
+        padding: 100px 8% 60px 8%;
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .section-header span {
+        color: var(--accent-green);
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+    }
+
+    .section-header h2 {
+        font-size: 2.3rem;
+        color: var(--primary-dark);
+        font-weight: 700;
+        margin-top: 5px;
+        position: relative;
+        padding-bottom: 15px;
+    }
+
+    .section-header h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 50px;
+        height: 3px;
+        background-color: var(--accent-green);
+        border-radius: 2px;
+    }
+
+    /* FLEX GRID CONTAINER (آخری کارڈز خود بخود سینٹر ہوں گے) */
+    .grid-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        width: 100%;
+    }
+
+    /* 5. CARD STYLING & BANNERS FIX (یہ تصویروں کو کنٹرول کرے گا) */
+    .card {
+        background: var(--white);
+        padding: 0 0 25px 0; /* دائیں بائیں اور اوپر کا پیڈنگ 0 تاکہ تصویر کناروں سے جڑ جائے */
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: var(--card-shadow);
+        border: 1px solid rgba(0,0,0,0.02);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        width: calc(25% - 23px); /* ایک لائن میں 4 کارڈز */
+        min-width: 270px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow: hidden; /* یہ بینر کو کارڈ سے باہر نکلنے سے روکے گا */
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(7, 46, 32, 0.15);
+        background-color: var(--primary-dark);
+        color: var(--white);
+    }
+
+    /* امین بھائی، یہ کلاس آپ کی امیجز کا سائز پرفیکٹ فکس کر دے گی */
+    .card img, .card-img {
+        width: 100% !important;
+        height: 160px !important;
+        object-fit: cover !important;
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    .card h3 {
+        font-size: 1.25rem;
+        color: var(--primary-dark);
+        margin-bottom: 12px;
+        font-weight: 700;
+        padding: 0 10px;
+        transition: color 0.3s;
+    }
+
+    .card:hover h3 {
+        color: var(--white);
+    }
+
+    .card p {
+        font-size: 0.9rem;
+        color: #666;
+        line-height: 1.5;
+        margin-bottom: 25px;
+        padding: 0 15px;
+        flex-grow: 1;
+        transition: color 0.3s;
+    }
+
+    .card:hover p {
+        color: #e0e0e0;
+    }
+
+    .btn-start {
+        padding: 10px 30px;
+        background-color: var(--primary-dark);
+        color: var(--white);
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: 0.3s;
+        width: 50%;
+    }
+
+    .card:hover .btn-start {
+        background-color: var(--white);
+        color: var(--primary-dark);
+    }
+
+    .btn-start:hover {
+        background-color: var(--accent-green) !important;
+        color: var(--white) !important;
+    }
+
+    /* 6. UPCOMING FEATURES SECTION */
+    .future-section {
+        background-color: #f0f4f2;
+        padding: 80px 8%;
+    }
+
+    .future-section .grid-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .feature-card {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: var(--card-shadow);
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        width: calc(33.33% - 20px);
+        min-width: 300px;
+        text-align: left;
+    }
+
+    .feature-icon {
+        width: 70px;
+        height: 70px;
+        background-color: #e4ece8;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-dark);
+        font-size: 1.8rem;
+        flex-shrink: 0;
+    }
+
+    .feature-info h3 {
+        font-size: 1.15rem;
+        color: var(--primary-dark);
+        margin-bottom: 8px;
+        font-weight: 700;
+    }
+
+    .feature-info p {
+        font-size: 0.85rem;
+        color: #666;
+        margin-bottom: 15px;
+        line-height: 1.4;
+    }
+
+    .btn-learn {
+        font-size: 0.85rem;
+        color: var(--white);
+        background-color: var(--primary-dark);
+        text-decoration: none;
+        padding: 6px 15px;
+        border-radius: 4px;
+        font-weight: 500;
+        display: inline-block;
+        transition: 0.3s;
+    }
+
+    .btn-learn:hover {
+        background-color: var(--accent-green);
+    }
+
+    /* 7. DETAILED MODERN FOOTER */
+    footer {
+        background-color: #031a12;
+        color: rgba(255,255,255,0.7);
+        padding: 60px 8% 20px 8%;
+    }
+
+    .footer-grid {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+
+    .footer-col {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .footer-col h4 {
+        color: var(--white);
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    .footer-col ul {
+        list-style: none;
+    }
+
+    .footer-col ul li {
+        margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+        color: rgba(255,255,255,0.7);
+        text-decoration: none;
+        transition: 0.3s;
+        font-size: 0.9rem;
+    }
+
+    .footer-col ul li a:hover {
+        color: var(--white);
+        padding-left: 5px;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .social-links a {
+        width: 35px;
+        height: 35px;
+        background-color: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .social-links a:hover {
+        background-color: var(--accent-green);
+    }
+
+    .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        font-size: 0.85rem;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1024px) {
+        .card { width: calc(33.33% - 20px); }
+        .feature-card { width: calc(50% - 15px); }
+    }
+
+    @media (max-width: 768px) {
+        .hero h1 { font-size: 2.3rem; }
+        .card { width: 100%; }
+        .feature-card { width: 100%; }
+        .announcement-bar { width: 90%; left: 5%; bottom: 20px; }
+    }
+    .pma-logo-anim {
+    animation: spin3D 6s linear infinite; 
+}
+
+@keyframes spin3D {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+@media (max-width:768px){
+    nav{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding:15px 20px;
+        position:relative;
+    }
+    .logo-area{
+        z-index: 1001;
+    }
+    .menu-toggle{
+        display:block;
+        z-index: 1001;
+    }
+    .nav-links{
+        position:absolute;
+        top:80px;
+        left:15px;
+        right:15px;
+        display:none;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:0;
+        background:rgba(255,255,255,.18);
+        backdrop-filter:blur(18px);
+        -webkit-backdrop-filter:blur(18px);
+
+        border:1px solid rgba(255,255,255,.25);
+        border-radius:16px;
+
+        padding:20px;
+
+        opacity:0;
+        visibility:hidden;
+        transform:translateY(-20px);
+
+        transition:.35s;
+        box-shadow:0 15px 40px rgba(0,0,0,.15);
+    }
+
+    .nav-links.active {
+        display: flex !important;
+        opacity:1 !important;
+        visibility:visible !important;
+        transform:translateY(0) !important;
+    }
+
+    .nav-links li{
+        width:100%;
+    }
+
+    .nav-links li a{
+        display:block;
+        width:100%;
+        padding:12px 0;
+    }
+
+    .dropdown-menu{
+        position:static;
+        transform:none;
+        width:100%;
+        opacity:1;
+        visibility:visible;
+        display:none;
+        margin-top:8px;
+        padding-left:15px;
+        box-shadow:none;
+        background:rgba(255,255,255,.15);
+        backdrop-filter:blur(8px);
+    }
+
+    .dropdown.active .dropdown-menu{
+        display:block;
+    }
+
+    .nav-btns{
+        width:100%;
+        display:none;
+        flex-direction:column;
+        gap:12px;
+        margin-top:15px;
+    }
+
+    .btn-login,
+    .btn-signup{
+        width:100%;
+        text-align:center;
+    }
+
+    .hero h1{
+        font-size:2.3rem;
+    }
+
+    .card{
+        width:100%;
+    }
+
+    .feature-card{
+        width:100%;
+    }
+
+    .announcement-bar{
+        width:90%;
+        left:5%;
+        bottom:20px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+    <!-- 1. NAVIGATION BAR -->
+    <nav>
+        <div class="logo-area">
+            <!-- یہاں پرفیکٹلی آپ کا لوگو لوڈ ہوگا -->
+            <img src="images/paksitan-army-logo.png" alt="PMA Logo" class="logo-img pma-logo-anim">
+            <div class="logo-text">
+                <h2>PMA</h2>
+                <span>Pakistan Military Academy</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li class="dropdown">
+                <a href="#">Subjects <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="quiz.html?subject=english"><i class="fa-solid fa-font"></i> English Test</a></li>
+                    <li><a href="quiz.html?subject=mathematics"><i class="fa-solid fa-calculator"></i> Mathematics Test</a></li>
+                    <li><a href="quiz.html?subject=islamic"><i class="fa-solid fa-mosque"></i> Islamic Test</a></li>
+                    <li><a href="quiz.html?subject=pakstudies"><i class="fa-solid fa-star-and-crescent"></i> Pak Studies Test</a></li>
+                    <li><a href="quiz.html?subject=currentaffairs"><i class="fa-solid fa-earth-americas"></i> Current Affairs Test</a></li>
+                    <li><a href="quiz.html?subject=gk"><i class="fa-solid fa-book-open"></i> General Knowledge Test</a></li>
+                    <li><a href="quiz.html?subject=nonverbal"><i class="fa-solid fa-brain"></i> Non Verbal Test</a></li>
+                    <li><a href="quiz.html?subject=verbal"><i class="fa-solid fa-lightbulb"></i> Verbal Test</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Features</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="nav-btns">
+            <a href="#" class="btn-login">Log In</a>
+            <a href="#" class="btn-signup">Sign Up</a>
+        </div>
+     
+
+<div class="menu-toggle">
+    <i class="fa-solid fa-bars"></i>
+</div>
+
+</nav>
+    <!-- 2. CINEMATIC HERO SECTION -->
+    <header class="hero">
+        <h1>Prepare Today,<br><span>Lead Tomorrow</span></h1>
+        <p>Excellence is not a skill, it is an attitude. Join PMA & ISSB journey and make your dreams a reality.</p>
+        
+        <!-- 3. GLOSSY RUNNING ANNOUNCEMENT BAR -->
+        <div class="announcement-bar">
+            <i class="fa-solid fa-bullhorn"></i>
+            <div class="marquee-wrapper">
+                <div class="marquee-text">
+                    Discipline Today, Leader Tomorrow – Join PMA & Serve the Nation with Pride. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Success is not final, failure is not fatal: It is the courage to continue that counts!
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 4. ACTIVE TEST SUBJECTS SECTION -->
+    <section class="subjects-container">
+        <div class="section-header">
+            <span>Our Subjects</span>
+            <h2>Explore All Test Subjects</h2>
+        </div>
+        
+        <!-- 5. FLEX GRID CONTAINER -->
+        <div class="grid-container">
+            
+            <!-- Card 1: English -->
+            <div class="card">
+                 <img src="images/English.jpeg" alt="English" class="card-img">
+                <h3>English Test</h3>
+                <p>Improve your grammar, vocabulary and comprehension skills.</p>
+                <a href="quiz.html?subject=english" class="btn-start">Start Test</a>
+            </div>
+
+            <!-- Card 2: Mathematics -->
+            <div class="card">
+                 <img src="images/Mathematics.jpeg" alt="Mathematics" class="card-img">
+                <h3> Mathematics Test</h3>
+                <p>Practice math concepts combined with English comprehension.</p>
+                <a href="quiz.html?subject=mathematics" class="btn-start">Start Test</a>
+            </div>
+
+            <!-- Card 3: Islamic Test -->
+            <div class="card">
+                 <img src="images/Islamic study.jpeg" alt="Islamic Study" class="card-img">
+                <h3>Islamic Test</h3>
+                <p>Learn and explore Islamic knowledge and understanding.</p>
+                <a href="quiz.html?subject=islamic" class="btn-start">Start Test</a>
+            </div>
+
+            <!-- Card 4: Pakistan Studies -->
+            <div class="card">
+                <img src="images/pakistan-study.jpeg" alt="">
+                <h3>Pakistan Studies Test</h3>
+                <p>Enhance your knowledge about Pakistan's history, geography & culture.</p>
+                <a href="quiz.html?subject=pakstudies" class="btn-start">Start Test</a>
+            </div>
+
+            <!-- Card 5: Current Affairs -->
+            <div class="card">
+                <img src="images/Current affairs.jpeg" alt="Current Affairs" class="card-img">
+                <h3>Current Affairs Test</h3>
+                <p>Stay updated with national and international current affairs.</p>
+                <a href="quiz.html?subject=currentaffairs" class="btn-start">Start Test</a>
+            </div>
+
+            <!-- Card 6: General Knowledge -->
+            <div class="card">
+                <img src="images/G.K.jpeg" alt="General Knowledge" class="card-img">
+                <h3>General Knowledge Test</h3>
+                <p>Test your general knowledge across various academic fields.</p>
+                <a href="quiz.html?subject=gk" class="btn-start">Start Test</a>
+            </div>
+
+            <!-- Card 7: Non Verbal -->
+            <div class="card">
+                <img src="images/non-verbal.jpeg" alt="Non-Verbal Intelligence" class="card-img">
+                <h3>Non Verbal Intelligence Test</h3>
+                <p>Assess your logical reasoning and visual interpretation skills.</p>
+                <a href="quiz.html?subject=nonverbal" class="btn-start">Start Test</a>
+            </div>
+
+            <!-- Card 8: Verbal -->
+            <div class="card">
+                 <img src="images/verbal.jpeg" alt="Verbal Intelligence" class="card-img">
+                <h3>Verbal Intelligence Test</h3>
+                <p>Evaluate your verbal reasoning and language abilities efficiently.</p>
+                <a href="quiz.html?subject=verbal" class="btn-start">Start Test</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. UPCOMING FEATURES SECTION (HORIZONTAL CARDS) -->
+    <section class="future-section">
+        <div class="section-header">
+            <span>Future Features</span>
+            <h2>Upcoming Test Preparations</h2>
+        </div>
+        
+        <div class="grid-container">
+            <!-- Feature 1 -->
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                <div class="feature-info">
+                    <h3>Initial Test Preparation</h3>
+                    <p>Get ready for initial screening tests with our resources.</p>
+                    <a href="#" class="btn-learn">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-user-tie"></i></div>
+                <div class="feature-info">
+                    <h3>ISSB Preparation</h3>
+                    <p>Complete guidance and practice material for ISSB tests.</p>
+                    <a href="#" class="btn-learn">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-head-side-virus"></i></div>
+                <div class="feature-info">
+                    <h3>Psychological Test Prep</h3>
+                    <p>Prepare for psychological tests with updated content.</p>
+                    <a href="#" class="btn-learn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. DETAILED FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col" style="flex: 1.5;">
+                <h4 style="font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 15px;">PMA Prep Portal</h4>
+                <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 15px;">Join PMA & serve the nation with pride. Prepare yourself for a bright and successful future in the Armed Forces.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Subjects</a></li>
+                    <li><a href="#">Features</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 PMA. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+const menu=document.querySelector(".menu-toggle");
+const nav=document.querySelector(".nav-links");
+
+menu.onclick=()=>{
+    nav.classList.toggle("active");
+
+    menu.innerHTML=nav.classList.contains("active")
+    ?'<i class="fa-solid fa-xmark"></i>'
+    :'<i class="fa-solid fa-bars"></i>';
+};
+
+const dropdown=document.querySelector(".dropdown");
+
+dropdown.querySelector("a").onclick = function(e){
+
+    if(window.innerWidth<=768){
+        e.preventDefault();
+        dropdown.classList.toggle("active");
+    }
+
+};
+
+document.addEventListener("click",function(e){
+
+    if(!e.target.closest("nav")){
+        nav.classList.remove("active");
+        dropdown.classList.remove("active");
+        menu.innerHTML='<i class="fa-solid fa-bars"></i>';
+    }
+
+});
+</script>
+
+</body>
+</html>
